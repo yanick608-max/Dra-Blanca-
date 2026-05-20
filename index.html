@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMi - Dra Blanca Garcia</title>
+    <style>
+        /* PALETA DE COLORES: GUINDA Y BLANCO */
+        :root {
+            --guinda-base: #5B132B;
+            --guinda-oscuro: #410B1C;
+            --guinda-claro: #822041;
+            --fondo-oscuro: #1A1A1A;
+            --tarjeta-bg: #262626;
+            --blanco: #FFFFFF;
+            --gris-claro: #F5F5F5;
+            --alerta-rojo: #D9534F;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--fondo-oscuro);
+            color: var(--blanco);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            align-items: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 450px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding-bottom: 70px;
+        }
+
+        /* CABECERA */
+        header {
+            background-color: var(--guinda-oscuro);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--blanco);
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-tag {
+            background: var(--guinda-base);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+            border: 1px solid var(--blanco);
+            color: var(--blanco);
+        }
+
+        /* BOTONES ACCIÓN */
+        .btn-action {
+            background: linear-gradient(135deg, var(--blanco), var(--gris-claro));
+            color: var(--guinda-oscuro);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--alerta-rojo), #c0392b);
+            color: white;
+            margin-top: 15px;
+            width: 100%;
+            padding: 12px;
+            border-radius: 25px;
+        }
+
+        /* MENÚ PRINCIPAL */
+        .menu-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-grow: 1;
+            padding: 20px;
+        }
+
+        .btn-menu {
+            width: 90%;
+            background: linear-gradient(180deg, var(--guinda-claro) 0%, var(--guinda-base) 40%, var(--guinda-oscuro) 100%);
+            color: var(--blanco);
+            border: 1px solid var(--guinda-claro);
+            padding: 18px;
+            border-radius: 40px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.5), inset 0 4px 4px rgba(255,255,255,0.1);
+            text-decoration: none;
+        }
+
+        /* VISTAS */
+        .screen {
+            display: none;
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* FORMULARIOS Y TARJETAS */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--blanco);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background-color: #111;
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--guinda-base);
+            color: white;
+            border: 1px solid var(--blanco);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .section-title {
+            border-bottom: 1px solid #444;
+            padding-bottom: 5px;
+            margin: 20px 0 15px 0;
+            color: var(--blanco);
+        }
+
+        .card-item {
+            background-color: var(--tarjeta-bg);
+            border-left: 4px solid var(--guinda-base);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .card-item.selected {
+            border: 2px solid var(--blanco);
+            background-color: #333;
+        }
+
+        /* ESTRUCTURA MOSTRADORES DATOS BANCARIOS */
+        .bank-card {
+            background: linear-gradient(135deg, var(--tarjeta-bg), #151515);
+            border: 1px solid var(--guinda-base);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .bank-card.selected {
+            border: 2px solid var(--blanco);
+        }
+
+        .bank-title-btn {
+            background: linear-gradient(135deg, var(--blanco), var(--gris-claro));
+            color: var(--guinda-oscuro);
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            font-size: 18px;
+        }
+
+        .bank-data-label {
+            font-size: 14px;
+            color: #aaa;
+            letter-spacing: 1px;
+            margin-top: 15px;
+        }
+
+        .bank-data-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        /* BLOQUES DE ALERTA DINÁMICA (CONTROL DE PESO) */
+        .result-box {
+            background-color: #111;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid #333;
+        }
+
+        .fuera-rango {
+            border: 2px solid var(--alerta-rojo) !important;
+            background-color: rgba(217, 83, 79, 0.1) !important;
+        }
+
+        .texto-alerta {
+            color: var(--alerta-rojo);
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        /* MODALES */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--tarjeta-bg);
+            padding: 25px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid var(--blanco);
+        }
+
+        /* NAVEGACIÓN */
+        .nav-tabs {
+            position: fixed;
+            bottom: 0; width: 100%; max-width: 450px;
+            background-color: var(--guinda-oscuro);
+            display: flex;
+            border-top: 2px solid var(--blanco);
+            z-index: 900;
+        }
+
+        .tab-item {
+            flex: 1; text-align: center; padding: 15px 0;
+            font-size: 11px; font-weight: bold;
+            color: #b38896; cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .tab-item.active {
+            background-color: var(--guinda-base);
+            color: var(--blanco);
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <div id="screen-menu" class="screen active">
+        <div class="menu-screen">
+            <div style="text-align:center; color:var(--blanco); font-size:26px; font-weight:bold; margin-bottom:20px;">
+                OMi <span style="font-size:16px; display:block; font-weight: normal; margin-top:5px;">Dra Blanca Garcia</span>
+            </div>
+            <button class="btn-menu" onclick="switchScreen('screen-pacientes', 0)">Pacientes</button>
+            <button class="btn-menu" onclick="switchScreen('screen-agenda', 1)">Agenda médica</button>
+            <button class="btn-menu" onclick="switchScreen('screen-peso', 2)">Control de peso</button>
+            <button class="btn-menu" onclick="switchScreen('screen-bancos', 3)">Datos bancarios</button>
+        </div>
+    </div>
+
+    <div id="screen-pacientes" class="screen">
+        <header>
+            <div class="header-title"><button class="btn-action" onclick="goHome()">←</button> <span class="logo-tag">OMi</span> <h3>Pacientes</h3></div>
+        </header>
+        <div style="padding-top:20px;">
+            <div class="card-item" style="background:#111;">
+                <h3 style="margin-bottom:15px;">Registro de Pacientes</h3>
+                <div class="form-group"><label>Nombre Completo</label><input type="text" id="pac-nombre"></div>
+                <div class="form-group"><label>Edad</label><input type="text" id="pac-edad"></div>
+                <div class="form-group"><label>Teléfono</label><input type="text" id="pac-tel"></div>
+                <button class="btn-submit" onclick="agregarPaciente()">Registrar Paciente</button>
+            </div>
+            <h3 class="section-title">Historial Clínico</h3>
+            <div id="lista-pacientes-render"></div>
+        </div>
+    </div>
+
+    <div id="screen-agenda" class="screen">
+        <header>
+            <div class="header-title"><button class="btn-action" onclick="goHome()">←</button> <h3>Agenda</h3></div>
+            <button class="btn-action" onclick="openModal('modal-agenda')">Añadir</button>
+        </header>
+        <div style="padding-top:20px;">
+            <h3 class="section-title">Agenda de Especialistas</h3>
+            <div id="lista-especialistas"></div>
+            <h3 class="section-title">Instituciones de Emergencia</h3>
+            <div id="lista-instituciones"></div>
+            <button class="btn-action btn-danger" onclick="eliminarSeleccionado('agenda')">Eliminar Seleccionado</button>
+        </div>
+    </div>
+
+    <div id="screen-peso" class="screen">
+        <header>
+            <div class="header-title"><button class="btn-action" onclick="goHome()">←</button> <h3>Control de Peso</h3></div>
+        </header>
+        <div style="padding-top:20px;">
+            <div class="card-item" style="background:#111;" id="contenedor-calculadora">
+                <h3>Cálculo de Parámetros</h3>
+                <div style="margin-top:15px;" class="form-group">
+                    <label>Sexo</label>
+                    <select id="peso-sexo" onchange="calcularPesoIdeal()">
+                        <option value="M">Masculino</option>
+                        <option value="F" selected>Femenino</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Estatura (cm)</label><input type="number" id="peso-estatura" placeholder="Ej. 165" oninput="calcularPesoIdeal()"></div>
+                <div class="form-group"><label>Peso Actual (kg)</label><input type="number" id="peso-actual" placeholder="Ej. 60" oninput="calcularPesoIdeal()"></div>
+                <div class="form-group"><label>Edad (Años)</label><input type="number" id="peso-edad" placeholder="Ej. 34"></div>
+
+                <div class="result-box" id="caja-resultado">
+                    <p>Peso Ideal Estimado: <strong id="val-ideal">0.00 kg</strong></p>
+                    <p style="margin-top:5px;">Estado: <strong id="val-estado">--</strong></p>
+                    <div id="alerta-rango-texto" class="texto-alerta" style="display:none;">¡Alerta: Fuera de los parámetros ideales!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-bancos" class="screen">
+        <header>
+            <div class="header-title"><button class="btn-action" onclick="goHome()">←</button> <h3>Cuentas</h3></div>
+            <button class="btn-action" onclick="openModal('modal-bancos')">Añadir</button>
+        </header>
+        <div style="padding-top:20px;">
+            <div id="lista-bancos"></div>
+            <button class="btn-action btn-danger" onclick="eliminarSeleccionado('bancos')">Eliminar Cuenta Seleccionada</button>
+        </div>
+    </div>
+
+    <div id="modal-agenda" class="modal">
+        <div class="modal-content">
+            <h3>Nuevo Registro</h3>
+            <div class="form-group">
+                <label>Tipo</label>
+                <select id="agenda-tipo">
+                    <option value="especialista">Especialista</option>
+                    <option value="institucion">Institución</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Nombre</label><input type="text" id="agenda-nombre"></div>
+            <div class="form-group"><label>Especialidad / Nota</label><input type="text" id="agenda-concepto"></div>
+            <div class="form-group"><label>Teléfono</label><input type="text" id="agenda-tel"></div>
+            <button class="btn-submit" onclick="guardarAgenda()">Guardar</button>
+            <button class="btn-submit" style="background:#555;" onclick="closeModal('modal-agenda')">Cancelar</button>
+        </div>
+    </div>
+
+    <div id="modal-bancos" class="modal">
+        <div class="modal-content">
+            <h3>Nueva Cuenta Bancaria</h3>
+            <div class="form-group"><label>Titular / Servicio</label><input type="text" id="bank-nombre"></div>
+            <div class="form-group"><label>Cuenta CLABE</label><input type="text" id="bank-clabe"></div>
+            <div class="form-group"><label>Banco</label><input type="text" id="bank-banco"></div>
+            <button class="btn-submit" onclick="guardarBanco()">Guardar</button>
+            <button class="btn-submit" style="background:#555;" onclick="closeModal('modal-bancos')">Cancelar</button>
+        </div>
+    </div>
+
+    <nav class="nav-tabs">
+        <div class="tab-item active" onclick="switchScreen('screen-pacientes', 0)">Pacientes</div>
+        <div class="tab-item" onclick="switchScreen('screen-agenda', 1)">Agenda</div>
+        <div class="tab-item" onclick="switchScreen('screen-peso', 2)">Peso</div>
+        <div class="tab-item" onclick="switchScreen('screen-bancos', 3)">Cuentas</div>
+    </nav>
+
+</div>
+
+<script>
+    let idSeleccionado = null;
+    let tipoSeleccionado = null;
+
+    let pacientes = JSON.parse(localStorage.getItem('b_pacientes')) || [];
+    let especialistas = JSON.parse(localStorage.getItem('b_especialistas')) || [
+        { id: 1, nombre: "Dr. Alejandro Silva", especialidad: "Neurólogo", tel: "5543210987" }
+    ];
+    let instituciones = JSON.parse(localStorage.getItem('b_instituciones')) || [
+        { id: 1, nombre: "Cruz Roja", tel: "911" }
+    ];
+    let bancos = JSON.parse(localStorage.getItem('b_bancos')) || [
+        { id: 1, nombre: "Dra. Blanca Garcia", clabe: "123456789012345678", banco: "BANCO CENTRAL" }
+    ];
+
+    function switchScreen(screenId, tabIndex) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+        document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+        if(tabIndex !== undefined) document.querySelectorAll('.tab-item')[tabIndex].classList.add('active');
+        idSeleccionado = null; tipoSeleccionado = null;
+        renderAll();
+    }
+
+    function goHome() {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById('screen-menu').classList.add('active');
+    }
+
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    function agregarPaciente() {
+        const nom = document.getElementById('pac-nombre').value;
+        const ed = document.getElementById('pac-edad').value;
+        const tl = document.getElementById('pac-tel').value;
+        if(!nom) return alert('Nombre requerido');
+        pacientes.push({ id: Date.now(), nombre: nom, edad: ed, tel: tl });
+        localStorage.setItem('b_pacientes', JSON.stringify(pacientes));
+        document.getElementById('pac-nombre').value = '';
+        document.getElementById('pac-edad').value = '';
+        document.getElementById('pac-tel').value = '';
+        renderAll();
+    }
+
+    function guardarAgenda() {
+        const tipo = document.getElementById('agenda-tipo').value;
+        const nombre = document.getElementById('agenda-nombre').value;
+        const concepto = document.getElementById('agenda-concepto').value;
+        const tel = document.getElementById('agenda-tel').value;
+        if(!nombre || !tel) return alert('Campos incompletos');
+        const nuevo = { id: Date.now(), nombre, tel };
+
+        if(tipo === 'especialista') {
+            nuevo.especialidad = concepto || "General";
+            especialistas.push(nuevo);
+            localStorage.setItem('b_especialistas', JSON.stringify(especialistas));
+        } else {
+            instituciones.push(nuevo);
+            localStorage.setItem('b_instituciones', JSON.stringify(instituciones));
+        }
+        closeModal('modal-agenda');
+        renderAll();
+    }
+
+    function guardarBanco() {
+        const nombre = document.getElementById('bank-nombre').value;
+        const clabe = document.getElementById('bank-clabe').value;
+        const banco = document.getElementById('bank-banco').value;
+        if(!nombre || !clabe || !banco) return alert('Todos los campos son obligatorios');
+        bancos.push({ id: Date.now(), nombre, clabe, banco });
+        localStorage.setItem('b_bancos', JSON.stringify(bancos));
+        closeModal('modal-bancos');
+        renderAll();
+    }
+
+    // LÓGICA DE CONTROL DE PESO IDEAL (FÓRMULA DE DEVINE)
+    function calcularPesoIdeal() {
+        const sexo = document.getElementById('peso-sexo').value;
+        const estaturaCm = parseFloat(document.getElementById('peso-estatura').value);
+        const pesoActual = parseFloat(document.getElementById('peso-actual').value);
+
+        if(!estaturaCm || !pesoActual) return;
+
+        const estaturaPulgadas = estaturaCm / 2.54;
+        const pulgadasSobre5Pies = estaturaPulgadas - 60;
+        let pesoIdeal = 0;
+
+        if (pulgadasSobre5Pies > 0) {
+            if (sexo === 'M') {
+                pesoIdeal = 50 + (2.3 * pulgadasSobre5Pies);
+            } else {
+                pesoIdeal = 45.5 + (2.3 * pulgadasSobre5Pies);
+            }
+        } else {
+            // Base si mide menos de 5 pies (152.4 cm)
+            pesoIdeal = sexo === 'M' ? 50 : 45.5;
+        }
+
+        document.getElementById('val-ideal').innerText = pesoIdeal.toFixed(2) + " kg";
+
+        // Parámetro de tolerancia: +/- 10% del peso ideal
+        const margenPermitido = pesoIdeal * 0.10;
+        const limiteInferior = pesoIdeal - margenPermitido;
+        const limiteSuperior = pesoIdeal + margenPermitido;
+
+        const cajaResultado = document.getElementById('caja-resultado');
+        const textoAlerta = document.getElementById('alerta-rango-texto');
+        const campoEstado = document.getElementById('val-estado');
+
+        if (pesoActual < limiteInferior) {
+            campoEstado.innerText = "Bajo Peso";
+            cajaResultado.classList.add('fuera-rango');
+            textoAlerta.style.display = 'block';
+        } else if (pesoActual > limiteSuperior) {
+            campoEstado.innerText = "Sobrepeso / Variante superior";
+            cajaResultado.classList.add('fuera-rango');
+            textoAlerta.style.display = 'block';
+        } else {
+            campoEstado.innerText = "Normal / Rango Ideal";
+            cajaResultado.classList.remove('fuera-rango');
+            textoAlerta.style.display = 'none';
+        }
+    }
+
+    function marcarElemento(tipo, id) {
+        idSeleccionado = id;
+        tipoSeleccionado = tipo;
+        document.querySelectorAll('.card-item, .bank-card').forEach(card => card.classList.remove('selected'));
+        event.currentTarget.classList.add('selected');
+    }
+
+    function eliminarSeleccionado(contexto) {
+        if(!idSeleccionado) return alert('Selecciona una tarjeta primero.');
+        if(contexto === 'agenda') {
+            if(tipoSeleccionado === 'esp') {
+                especialistas =Grid = especialistas.filter(e => e.id !== idSeleccionado);
+                localStorage.setItem('b_especialistas', JSON.stringify(especialistas));
+            } else {
+                instituciones = instituciones.filter(i => i.id !== idSeleccionado);
+                localStorage.setItem('b_instituciones', JSON.stringify(instituciones));
+            }
+        } else if(contexto === 'bancos') {
+            bancos = bancos.filter(b => b.id !== idSeleccionado);
+            localStorage.setItem('b_bancos', JSON.stringify(bancos));
+        }
+        idSeleccionado = null; tipoSeleccionado = null;
+        renderAll();
+    }
+
+    function renderAll() {
+        const listaPac = document.getElementById('lista-pacientes-render');
+        if(listaPac) {
+            listaPac.innerHTML = '';
+            pacientes.forEach(p => {
+                listaPac.innerHTML += `<div class="card-item"><strong>${p.nombre}</strong><br>Edad: ${p.edad} años | Tel: ${p.tel}</div>`;
+            });
+        }
+
+        const contenedorEsp = document.getElementById('lista-especialistas');
+        if(contenedorEsp) {
+            contenedorEsp.innerHTML = '';
+            especialistas.forEach(e => {
+                contenedorEsp.innerHTML += `<div class="card-item" onclick="marcarElemento('esp', ${e.id})"><strong>${e.nombre}</strong> - ${e.especialidad}<br>Tel: ${e.tel}</div>`;
+            });
+        }
+
+        const contenedorInst = document.getElementById('lista-instituciones');
+        if(contenedorInst) {
+            contenedorInst.innerHTML = '';
+            instituciones.forEach(i => {
+                contenedorInst.innerHTML += `<div class="card-item" onclick="marcarElemento('inst', ${i.id})"><strong>${i.nombre}</strong><br>Tel: ${i.tel}</div>`;
+            });
+        }
+
+        const contenedorBank = document.getElementById('lista-bancos');
+        if(contenedorBank) {
+            contenedorBank.innerHTML = '';
+            bancos.forEach(b => {
+                contenedorBank.innerHTML += `
+                    <div class="bank-card" onclick="marcarElemento('bnk', ${b.id})">
+                        <div class="bank-title-btn">${b.nombre}</div>
+                        <div class="bank-data-label">CLABE</div><div class="bank-data-value">${b.clabe}</div>
+                        <div class="bank-data-label">BANCO</div><div class="bank-data-value">${b.banco}</div>
+                    </div>`;
+            });
+        }
+    }
+
+    renderAll();
+</script>
+</body>
+</html>
